@@ -1,0 +1,2385 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pelarine Lab — Saç Analiz Testi</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0F1C2E;
+    --navy-mid: #1A2D44;
+    --navy-light: #243D58;
+    --cream: #F5F2EE;
+    --cream-dark: #EDE8E1;
+    --gold: #C9A84C;
+    --gold-light: #D9BC76;
+    --rose: #E8D5C4;
+    --teal: #4A7B6F;
+    --teal-light: #5E9E8F;
+    --text-dark: #0F1C2E;
+    --text-mid: #3D5068;
+    --text-light: #8A9BB0;
+    --red-soft: #C0392B;
+    --amber: #D4892A;
+    --green-soft: #4A7B6F;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--navy);
+    color: var(--cream);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── LANDING ── */
+  #landing {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .lab-header {
+    padding: 28px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 300;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .logo span {
+    color: var(--cream);
+    opacity: 0.5;
+    margin: 0 10px;
+    font-weight: 300;
+  }
+
+  .logo-sub {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    color: var(--text-light);
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  nav a {
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    color: var(--text-light);
+    text-decoration: none;
+    text-transform: uppercase;
+    margin-left: 32px;
+    transition: color 0.2s;
+  }
+
+  nav a:hover { color: var(--gold); }
+  nav a.active { color: var(--gold); }
+
+  .hero {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: 0 48px;
+    gap: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-strand {
+    position: absolute;
+    right: -60px;
+    top: 0;
+    bottom: 0;
+    width: 520px;
+    opacity: 0.06;
+    pointer-events: none;
+  }
+
+  .hero-content {
+    max-width: 560px;
+    z-index: 1;
+  }
+
+  .eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--cream);
+    margin-bottom: 24px;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .hero-desc {
+    font-size: 0.95rem;
+    line-height: 1.75;
+    color: var(--text-light);
+    margin-bottom: 40px;
+    font-weight: 300;
+  }
+
+  .cta-row {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy);
+    border: none;
+    padding: 14px 36px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    border-radius: 2px;
+  }
+
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-1px);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--text-light);
+    border: 1px solid rgba(138,155,176,0.3);
+    padding: 14px 28px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-radius: 2px;
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  /* Tool cards on landing */
+  .tools-strip {
+    padding: 40px 48px;
+    border-top: 1px solid rgba(201,168,76,0.1);
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+  }
+
+  .tool-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 4px;
+    padding: 20px 24px;
+    min-width: 200px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .tool-card:hover {
+    border-color: rgba(201,168,76,0.4);
+    background: rgba(201,168,76,0.05);
+  }
+
+  .tool-card.active-tool {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.08);
+  }
+
+  .tool-card-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+
+  .tool-card-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--cream);
+  }
+
+  .tool-card-desc {
+    font-size: 0.72rem;
+    color: var(--text-light);
+    margin-top: 6px;
+    line-height: 1.5;
+  }
+
+  /* ── TEST SHELL ── */
+  #test-shell {
+    display: none;
+    min-height: 100vh;
+    flex-direction: column;
+    background: var(--cream);
+    color: var(--text-dark);
+  }
+
+  .test-header {
+    background: var(--navy);
+    padding: 20px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .test-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .test-progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex: 1;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
+  .test-progress-bar {
+    flex: 1;
+    height: 2px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .test-progress-fill {
+    height: 100%;
+    background: var(--gold);
+    border-radius: 2px;
+    transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+    width: 0%;
+  }
+
+  .progress-label {
+    font-size: 0.72rem;
+    color: var(--text-light);
+    white-space: nowrap;
+    letter-spacing: 0.05em;
+  }
+
+  .btn-exit {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.15);
+    color: var(--text-light);
+    padding: 8px 18px;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .btn-exit:hover { border-color: rgba(255,255,255,0.4); color: var(--cream); }
+
+  .test-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .strand-anim {
+    position: absolute;
+    top: 0; bottom: 0; right: 0;
+    width: 340px;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  /* Question card */
+  .q-card {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 8px 40px rgba(15,28,46,0.10);
+    padding: 52px 56px;
+    max-width: 780px;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+    transition: opacity 0.3s, transform 0.3s;
+  }
+
+  .q-card.fade-out {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+
+  .q-card.fade-in {
+    animation: fadeIn 0.35s ease forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .q-category {
+    font-size: 0.63rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--teal);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .q-number {
+    position: absolute;
+    top: 52px; right: 56px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem;
+    font-weight: 300;
+    color: var(--cream-dark);
+    line-height: 1;
+    user-select: none;
+  }
+
+  .q-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.75rem;
+    font-weight: 400;
+    line-height: 1.35;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+    padding-right: 48px;
+  }
+
+  .q-hint {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    margin-bottom: 32px;
+    line-height: 1.5;
+  }
+
+  /* Options */
+  .options-grid {
+    display: grid;
+    gap: 10px;
+  }
+
+  .options-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+
+  .opt {
+    border: 1.5px solid var(--cream-dark);
+    border-radius: 4px;
+    padding: 14px 18px;
+    cursor: pointer;
+    transition: all 0.18s;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: white;
+  }
+
+  .opt:hover {
+    border-color: var(--teal-light);
+    background: rgba(74,123,111,0.04);
+  }
+
+  .opt.selected {
+    border-color: var(--teal);
+    background: rgba(74,123,111,0.07);
+  }
+
+  .opt-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid var(--cream-dark);
+    flex-shrink: 0;
+    margin-top: 1px;
+    transition: all 0.18s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .opt.selected .opt-dot {
+    border-color: var(--teal);
+    background: var(--teal);
+  }
+
+  .opt.selected .opt-dot::after {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: white;
+  }
+
+  /* checkbox style */
+  .opt.check-style .opt-dot {
+    border-radius: 3px;
+  }
+
+  .opt-label {
+    font-size: 0.9rem;
+    line-height: 1.45;
+    color: var(--text-dark);
+    font-weight: 400;
+  }
+
+  .opt-sub {
+    font-size: 0.75rem;
+    color: var(--text-light);
+    margin-top: 2px;
+  }
+
+  /* Scale input */
+  .scale-wrap { padding: 8px 0 4px; }
+
+  .scale-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  .scale-label {
+    font-size: 0.72rem;
+    color: var(--text-light);
+    letter-spacing: 0.03em;
+  }
+
+  .scale-track {
+    position: relative;
+    height: 4px;
+    background: var(--cream-dark);
+    border-radius: 2px;
+    margin-bottom: 20px;
+  }
+
+  .scale-fill {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    background: var(--teal);
+    border-radius: 2px;
+    transition: width 0.2s;
+  }
+
+  input[type=range] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 4px;
+    background: transparent;
+    position: absolute;
+    top: 0; left: 0;
+    cursor: pointer;
+  }
+
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--teal);
+    border: 3px solid white;
+    box-shadow: 0 2px 8px rgba(74,123,111,0.35);
+    margin-top: -8px;
+  }
+
+  .scale-value {
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--teal);
+    margin-top: 14px;
+  }
+
+  /* Scale steps */
+  .scale-steps {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 4px;
+  }
+
+  .scale-step {
+    font-size: 0.65rem;
+    color: var(--text-light);
+    text-align: center;
+  }
+
+  /* Action row */
+  .q-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--cream-dark);
+  }
+
+  .btn-back {
+    background: transparent;
+    border: none;
+    color: var(--text-light);
+    font-size: 0.8rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+    transition: color 0.2s;
+  }
+
+  .btn-back:hover { color: var(--text-dark); }
+  .btn-back:disabled { opacity: 0.3; cursor: default; }
+
+  .btn-next {
+    background: var(--navy);
+    color: var(--cream);
+    border: none;
+    padding: 13px 36px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+
+  .btn-next:hover { background: var(--navy-light); }
+  .btn-next:disabled { opacity: 0.35; cursor: default; }
+
+  /* ── RESULTS ── */
+  #results-shell {
+    display: none;
+    min-height: 100vh;
+    background: var(--cream);
+    color: var(--text-dark);
+  }
+
+  .results-header {
+    background: var(--navy);
+    padding: 20px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .results-body {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 24px 80px;
+  }
+
+  .results-eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 14px;
+  }
+
+  .results-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+  }
+
+  .results-subtitle {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    margin-bottom: 48px;
+    line-height: 1.6;
+  }
+
+  /* Primary diagnosis card */
+  .diagnosis-primary {
+    background: var(--navy);
+    color: var(--cream);
+    border-radius: 8px;
+    padding: 40px 44px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .diag-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+
+  .diag-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 8px;
+  }
+
+  .diag-desc {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: rgba(245,242,238,0.7);
+    margin-bottom: 28px;
+  }
+
+  .confidence-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .confidence-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(245,242,238,0.4);
+    white-space: nowrap;
+  }
+
+  .confidence-bar {
+    flex: 1;
+    height: 3px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 2px;
+    overflow: hidden;
+    max-width: 200px;
+  }
+
+  .confidence-fill {
+    height: 100%;
+    background: var(--gold);
+    border-radius: 2px;
+    transition: width 1s 0.3s ease;
+    width: 0%;
+  }
+
+  .confidence-pct {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    color: var(--gold);
+  }
+
+  .diag-bg-num {
+    position: absolute;
+    right: 36px; bottom: -20px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 10rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.03);
+    line-height: 1;
+    user-select: none;
+  }
+
+  /* Secondary diagnoses */
+  .secondary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .diagnosis-secondary {
+    background: white;
+    border-radius: 6px;
+    padding: 24px 28px;
+    border-left: 3px solid transparent;
+    box-shadow: 0 2px 12px rgba(15,28,46,0.06);
+  }
+
+  .diagnosis-secondary.amber { border-left-color: var(--amber); }
+  .diagnosis-secondary.rose  { border-left-color: #C06B6B; }
+  .diagnosis-secondary.teal  { border-left-color: var(--teal); }
+
+  .sec-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+  }
+
+  .sec-desc {
+    font-size: 0.78rem;
+    color: var(--text-light);
+    line-height: 1.55;
+  }
+
+  .sec-pct {
+    font-size: 0.7rem;
+    color: var(--text-light);
+    margin-top: 10px;
+    font-weight: 500;
+  }
+
+  .sec-pct span {
+    display: inline-block;
+    height: 3px;
+    border-radius: 2px;
+    margin-right: 6px;
+    vertical-align: middle;
+    background: currentColor;
+  }
+
+  /* Recommendations */
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+  }
+
+  .section-divider {
+    width: 40px;
+    height: 2px;
+    background: var(--gold);
+    margin-bottom: 24px;
+  }
+
+  .rec-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .rec-card {
+    background: white;
+    border-radius: 6px;
+    padding: 24px 28px;
+    box-shadow: 0 2px 12px rgba(15,28,46,0.06);
+  }
+
+  .rec-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    margin-bottom: 14px;
+  }
+
+  .rec-icon.navy  { background: rgba(15,28,46,0.07); }
+  .rec-icon.gold  { background: rgba(201,168,76,0.12); }
+  .rec-icon.teal  { background: rgba(74,123,111,0.12); }
+  .rec-icon.rose  { background: rgba(232,213,196,0.5); }
+
+  .rec-title {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+  }
+
+  .rec-body {
+    font-size: 0.82rem;
+    color: var(--text-mid);
+    line-height: 1.65;
+  }
+
+  /* Warning box */
+  .warning-box {
+    background: rgba(192,57,43,0.06);
+    border: 1px solid rgba(192,57,43,0.2);
+    border-radius: 6px;
+    padding: 20px 24px;
+    margin-bottom: 32px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .warning-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 1px; }
+
+  .warning-text { font-size: 0.83rem; color: var(--text-mid); line-height: 1.6; }
+  .warning-text strong { color: var(--red-soft); }
+
+  /* Specialist row */
+  .specialist-row {
+    background: var(--navy-mid);
+    border-radius: 8px;
+    padding: 32px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+  }
+
+  .specialist-text h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 6px;
+  }
+
+  .specialist-text p {
+    font-size: 0.82rem;
+    color: rgba(245,242,238,0.55);
+    line-height: 1.55;
+  }
+
+  .btn-restart {
+    background: transparent;
+    border: 1.5px solid rgba(201,168,76,0.5);
+    color: var(--gold);
+    padding: 12px 28px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+
+  .btn-restart:hover {
+    background: rgba(201,168,76,0.1);
+    border-color: var(--gold);
+  }
+
+  /* Disclaimer */
+  .disclaimer {
+    font-size: 0.74rem;
+    color: var(--text-light);
+    line-height: 1.65;
+    padding: 20px 24px;
+    background: rgba(15,28,46,0.04);
+    border-radius: 4px;
+    margin-top: 16px;
+  }
+
+  /* Info tooltip inside question */
+  .q-info {
+    font-size: 0.78rem;
+    color: var(--text-light);
+    background: var(--cream-dark);
+    border-radius: 4px;
+    padding: 10px 14px;
+    margin-bottom: 20px;
+    line-height: 1.5;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+
+  .q-info-icon { flex-shrink: 0; font-size: 0.85rem; margin-top: 1px; }
+
+  .tool-card.tool-card-empty {
+    opacity: 0.35;
+    cursor: default;
+    pointer-events: none;
+  }
+
+  .tool-card.tool-card-empty:hover {
+    border-color: rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.04);
+  }
+
+  /* ── DOKTOR UYARISI (üst) ── */
+  .top-doctor-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: rgba(74,123,111,0.07);
+    border: 1px solid rgba(74,123,111,0.22);
+    border-left: 3px solid var(--teal);
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin-bottom: 36px;
+    font-size: 0.84rem;
+    color: var(--text-mid);
+    line-height: 1.55;
+  }
+
+  .top-doctor-icon {
+    font-size: 1rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ── DETAYLI RAPOR CTA ── */
+  .deep-report-cta {
+    background: var(--navy);
+    border-radius: 8px;
+    padding: 28px 32px;
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    cursor: pointer;
+    transition: background 0.2s;
+    flex-wrap: wrap;
+  }
+
+  .deep-report-cta:hover { background: var(--navy-light); }
+
+  .deep-report-cta-left {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    flex: 1;
+    min-width: 200px;
+  }
+
+  .deep-report-cta-icon {
+    font-size: 1.6rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .deep-report-cta-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 5px;
+    line-height: 1.2;
+  }
+
+  .deep-report-cta-sub {
+    font-size: 0.8rem;
+    color: rgba(245,242,238,0.55);
+    line-height: 1.5;
+  }
+
+  .deep-report-cta-btn {
+    background: var(--gold);
+    color: var(--navy);
+    padding: 13px 26px;
+    border-radius: 3px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 0.15s;
+  }
+
+  .deep-report-cta:hover .deep-report-cta-btn { background: var(--gold-light); }
+
+  /* ── DETAYLI RAPOR (eski link stili - artık kullanılmıyor ama kalabilir) ── */
+  .deep-report-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 32px;
+    padding: 18px 24px;
+    background: rgba(201,168,76,0.06);
+    border: 1px solid rgba(201,168,76,0.22);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .deep-report-link:hover {
+    background: rgba(201,168,76,0.11);
+    border-color: rgba(201,168,76,0.45);
+  }
+
+  .deep-report-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .deep-report-text { flex: 1; }
+
+  .deep-report-title {
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: var(--text-dark);
+    margin-bottom: 3px;
+  }
+
+  .deep-report-sub {
+    font-size: 0.76rem;
+    color: var(--text-light);
+    line-height: 1.4;
+  }
+
+  .deep-report-arrow {
+    font-size: 1rem;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+
+  /* Modal */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15,28,46,0.65);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    animation: fadeOverlay 0.2s ease;
+  }
+
+  @keyframes fadeOverlay {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  .modal-box {
+    background: white;
+    border-radius: 10px;
+    max-width: 640px;
+    width: 100%;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 24px 80px rgba(15,28,46,0.25);
+    animation: slideUp 0.25s ease;
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .modal-header {
+    padding: 28px 32px 20px;
+    border-bottom: 1px solid var(--cream-dark);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    position: sticky;
+    top: 0;
+    background: white;
+    z-index: 1;
+  }
+
+  .modal-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--text-dark);
+    line-height: 1.2;
+  }
+
+  .modal-close {
+    background: none;
+    border: none;
+    font-size: 1.3rem;
+    cursor: pointer;
+    color: var(--text-light);
+    padding: 0 0 0 16px;
+    line-height: 1;
+    flex-shrink: 0;
+    transition: color 0.15s;
+  }
+  .modal-close:hover { color: var(--text-dark); }
+
+  .modal-body {
+    padding: 24px 32px 32px;
+  }
+
+  .modal-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 40px 0;
+    color: var(--text-light);
+    font-size: 0.88rem;
+  }
+
+  .spinner {
+    width: 36px;
+    height: 36px;
+    border: 3px solid var(--cream-dark);
+    border-top-color: var(--gold);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .report-section {
+    margin-bottom: 24px;
+  }
+
+  .report-section-title {
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--teal);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  .report-content {
+    font-size: 0.88rem;
+    line-height: 1.75;
+    color: var(--text-mid);
+    white-space: pre-wrap;
+  }
+
+  .report-divider {
+    height: 1px;
+    background: var(--cream-dark);
+    margin: 20px 0;
+  }
+  .pattern-layout {
+    display: grid;
+    grid-template-columns: 1fr 200px;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .pattern-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .pattern-diagram {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: sticky;
+    top: 0;
+  }
+
+  .diagram-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+
+  .diagram-tip {
+    font-size: 0.62rem;
+    color: var(--text-light);
+    text-align: center;
+    margin-top: 8px;
+    line-height: 1.4;
+    max-width: 180px;
+  }
+
+  #headDiagram {
+    width: 100%;
+    max-width: 200px;
+    filter: drop-shadow(0 4px 16px rgba(15,28,46,0.10));
+  }
+
+  .head-zone {
+    transition: fill 0.25s, fill-opacity 0.25s;
+    cursor: pointer;
+  }
+
+  @media (max-width: 640px) {
+    .pattern-layout {
+      grid-template-columns: 1fr;
+    }
+    .pattern-diagram {
+      order: -1;
+      margin-bottom: 8px;
+    }
+    #headDiagram { max-width: 150px; }
+  }
+
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.3); border-radius: 4px; }
+
+  @media (max-width: 640px) {
+    .lab-header { padding: 20px 20px; }
+    .hero { padding: 40px 20px; flex-direction: column; gap: 40px; }
+    .tools-strip { padding: 24px 20px; }
+    .test-header { padding: 16px 20px; }
+    .q-card { padding: 32px 24px; }
+    .options-grid.cols-2 { grid-template-columns: 1fr; }
+    .secondary-grid { grid-template-columns: 1fr; }
+    .rec-grid { grid-template-columns: 1fr; }
+    .results-body { padding: 40px 20px 60px; }
+    .diagnosis-primary { padding: 28px 24px; }
+    .specialist-row { padding: 24px 20px; }
+    nav { display: none; }
+    .hero-bg-strand { display: none; }
+    .strand-anim { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════ LANDING PAGE ══════════════════ -->
+<div id="landing">
+  <header class="lab-header">
+    <div>
+      <div class="logo">Pelarine <span>·</span> Lab</div>
+      <div class="logo-sub">Bilim temelli saç & cilt analizi</div>
+    </div>
+    <nav>
+      <a href="https://www.pelarine.com" target="_blank" rel="noopener">← Pelarine.com</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <svg class="hero-bg-strand" viewBox="0 0 400 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M200 0 Q260 80 200 160 Q140 240 200 320 Q260 400 200 480 Q140 560 200 640 Q260 720 200 800" stroke="#C9A84C" stroke-width="1.5" fill="none"/>
+      <path d="M180 0 Q240 80 180 160 Q120 240 180 320 Q240 400 180 480 Q120 560 180 640 Q240 720 180 800" stroke="#C9A84C" stroke-width="0.8" fill="none"/>
+      <path d="M220 0 Q280 80 220 160 Q160 240 220 320 Q280 400 220 480 Q160 560 220 640 Q280 720 220 800" stroke="#C9A84C" stroke-width="0.8" fill="none"/>
+      <path d="M160 40 Q220 120 160 200 Q100 280 160 360 Q220 440 160 520 Q100 600 160 680" stroke="#E8D5C4" stroke-width="0.6" fill="none"/>
+      <path d="M240 40 Q300 120 240 200 Q180 280 240 360 Q300 440 240 520 Q180 600 240 680" stroke="#E8D5C4" stroke-width="0.6" fill="none"/>
+    </svg>
+
+    <div class="hero-content">
+      <div class="eyebrow">Pelarine Lab · Tanı Araçları</div>
+      <h1>Saçınız hakkında <em>gerçeği</em> öğrenin</h1>
+      <p class="hero-desc">
+        Bilim temelli sorularla saç dökülmenizin olası nedenini tespit edin.
+        Kişiselleştirilmiş önerilerle bir sonraki adımınızı planlayın.
+      </p>
+      <div class="cta-row">
+        <button class="btn-primary" onclick="startTest()">Testi Başlat</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="tools-strip">
+    <div class="tool-card active-tool" onclick="startTest()">
+      <div class="tool-card-label">Araç 01</div>
+      <div class="tool-card-name">Saç Dökülme Testi</div>
+      <div class="tool-card-desc">Tipinizi tespit et, neden döküldüğünü anla</div>
+    </div>
+    <div class="tool-card tool-card-empty">
+      <div class="tool-card-label">Araç 02</div>
+    </div>
+    <div class="tool-card tool-card-empty">
+      <div class="tool-card-label">Araç 03</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ TEST SHELL ══════════════════ -->
+<div id="test-shell" style="display:none; flex-direction:column; min-height:100vh;">
+  <header class="test-header">
+    <div class="test-logo">Pelarine Lab</div>
+    <div class="test-progress-wrap">
+      <div class="test-progress-bar">
+        <div class="test-progress-fill" id="progressFill"></div>
+      </div>
+      <div class="progress-label" id="progressLabel">1 / 18</div>
+    </div>
+    <button class="btn-exit" onclick="exitTest()">← Çık</button>
+  </header>
+
+  <div class="test-body">
+    <svg class="strand-anim" viewBox="0 0 340 900" fill="none" xmlns="http://www.w3.org/2000/svg" id="strandSvg" style="opacity:0.07;">
+      <path id="strandPath1" d="M170 0 Q220 90 170 180 Q120 270 170 360 Q220 450 170 540 Q120 630 170 720 Q220 810 170 900" stroke="#0F1C2E" stroke-width="2" fill="none"/>
+      <path d="M150 0 Q200 90 150 180 Q100 270 150 360 Q200 450 150 540 Q100 630 150 720" stroke="#0F1C2E" stroke-width="1" fill="none" opacity="0.5"/>
+      <path d="M190 0 Q240 90 190 180 Q140 270 190 360 Q240 450 190 540 Q140 630 190 720" stroke="#0F1C2E" stroke-width="1" fill="none" opacity="0.5"/>
+    </svg>
+
+    <div class="q-card" id="qCard">
+      <!-- Filled by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ RESULTS SHELL ══════════════════ -->
+<div id="results-shell">
+  <header class="results-header">
+    <div class="test-logo" style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:300;letter-spacing:.15em;color:var(--gold);text-transform:uppercase;">Pelarine Lab</div>
+    <button class="btn-restart" onclick="restartTest()">Testi Tekrar Al</button>
+  </header>
+  <div class="results-body" id="resultsBody">
+    <!-- Filled by JS -->
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════
+//  QUESTION BANK
+//  showFor: 'all' | 'female' | 'male' | 'female_other'
+//  Soru bu alana sahipse, yalnızca eşleşen cinsiyete gösterilir.
+// ══════════════════════════════════════════════════
+const allQuestions = [
+  {
+    id: 'gender',
+    category: 'Genel Bilgiler',
+    text: 'Cinsiyetiniz nedir?',
+    hint: 'Bazı saç dökülme tipleri cinsiyete bağlı hormonal farklılıklar nedeniyle değişir.',
+    type: 'single',
+    showFor: 'all',
+    options: [
+      { value: 'male', label: 'Erkek' },
+      { value: 'female', label: 'Kadın' }
+    ]
+  },
+  {
+    id: 'age',
+    category: 'Genel Bilgiler',
+    text: 'Yaş aralığınız nedir?',
+    hint: 'Yaş, saç dökülmesinin en güçlü belirleyicilerinden biridir.',
+    type: 'single',
+    showFor: 'all',
+    options: [
+      { value: 'teen', label: '13–17 yaş' },
+      { value: '18-25', label: '18–25 yaş' },
+      { value: '26-35', label: '26–35 yaş' },
+      { value: '36-45', label: '36–45 yaş' },
+      { value: '46-55', label: '46–55 yaş' },
+      { value: '55+', label: '55 yaş ve üzeri' }
+    ]
+  },
+  {
+    id: 'onset',
+    category: 'Dökülme Süreci',
+    text: 'Saç dökülmeniz ne zaman başladı?',
+    type: 'single',
+    showFor: 'all',
+    options: [
+      { value: 'sudden_recent', label: 'Son 1–3 ay içinde aniden', sub: 'Belirgin bir olay sonrası fark ettim' },
+      { value: 'gradual_1y', label: 'Yaklaşık 3–12 ay önce yavaş yavaş' },
+      { value: 'gradual_years', label: 'Birkaç yıldır kademeli olarak' },
+      { value: 'lifelong', label: 'Hep az saçlıydım / doğuştan seyrektir' },
+      { value: 'cyclical', label: 'Belirli dönemlerde artıp azalıyor' }
+    ]
+  },
+  {
+    id: 'pattern',
+    category: 'Dökülme Süreci',
+    text: 'Saçınız hangi bölgeden dökülüyor?',
+    hint: 'Birden fazla seçebilirsiniz. Diyagramda ilgili bölgeler vurgulanacak.',
+    type: 'pattern_map',
+    showFor: 'all',
+    options: [
+      { value: 'crown',   label: 'Tepe (Crown)',                      sub: 'Başın en üst noktası' },
+      { value: 'temples', label: 'Şakaklar / Alın çizgisi',           sub: 'Saç çizgisi geri çekilmesi' },
+      { value: 'diffuse', label: 'Genel seyrelme',                    sub: 'Tüm saçta yaygın dökülme' },
+      { value: 'patches', label: 'Yuvarlak kellik odakları',          sub: 'Düzensiz veya yuvarlak yamalar' },
+      { value: 'parting', label: 'Ayırma çizgisi genişlemesi',        sub: 'Ortadan genişleyen açıklık' },
+      { value: 'edges',   label: 'Kenarlar / Ense bölgesi',           sub: 'Saç kenarları inceliyor' }
+    ]
+  },
+  {
+    id: 'daily_loss',
+    category: 'Dökülme Süreci',
+    text: 'Günde yaklaşık kaç tel saç döküldüğünü tahmin ediyorsunuz?',
+    hint: 'Normal günlük dökülme 50–100 tel arasındadır.',
+    type: 'single',
+    showFor: 'all',
+    options: [
+      { value: 'normal', label: '50–100 tel (normale yakın)' },
+      { value: 'mild', label: '100–150 tel (hafif fazla)' },
+      { value: 'moderate', label: '150–300 tel (belirgin fazla)' },
+      { value: 'severe', label: '300 tel üzeri (çok belirgin)' },
+      { value: 'dontknow', label: 'Sayamıyorum / bilmiyorum' }
+    ]
+  },
+  {
+    id: 'family',
+    category: 'Genetik & Aile Geçmişi',
+    text: 'Ailenizde saç dökülmesi var mı?',
+    hint: 'Hem anne hem baba tarafı önemlidir.',
+    type: 'single',
+    showFor: 'all',
+    options: [
+      { value: 'father', label: 'Evet, baba tarafında (baba, dede, amca)' },
+      { value: 'mother', label: 'Evet, anne tarafında (anne, anneanne, dayı)' },
+      { value: 'both', label: 'Her iki tarafta da var' },
+      { value: 'none', label: 'Hayır, ailede saç dökülmesi yok' },
+      { value: 'unknown', label: 'Bilmiyorum' }
+    ]
+  },
+  {
+    id: 'stress',
+    category: 'Yaşam Tarzı & Tetikleyiciler',
+    text: 'Son 3–6 ayda yoğun stres ya da travmatik bir olay yaşadınız mı?',
+    hint: 'Telogen effluvium (stres kaynaklı dökülme) genellikle olaydan 2–3 ay sonra kendini gösterir.',
+    type: 'single',
+    showFor: 'all',
+    options: [
+      { value: 'high', label: 'Evet, çok yoğun stres yaşadım' },
+      { value: 'moderate', label: 'Orta düzeyde stres vardı' },
+      { value: 'low', label: 'Hayır, stres düzeyim normaldi' },
+      { value: 'trauma', label: 'Evet, fiziksel ya da duygusal bir travma yaşadım' }
+    ]
+  },
+  {
+    id: 'diet',
+    category: 'Yaşam Tarzı & Tetikleyiciler',
+    text: 'Beslenme alışkanlıklarınızı nasıl tanımlarsınız?',
+    hint: 'Demir, çinko, B12, D vitamini ve protein eksiklikleri saç dökülmesini tetikler.',
+    type: 'single',
+    showFor: 'all',
+    options: [
+      { value: 'balanced', label: 'Dengeli ve çeşitli besleniyorum' },
+      { value: 'restrictive', label: 'Kısıtlayıcı diyet yapıyorum / yaptım (kilo verme)' },
+      { value: 'vegan', label: 'Vegan / vejetaryen beslenmekteyim' },
+      { value: 'irregular', label: 'Düzensiz besleniyorum, öğün atlıyorum' },
+      { value: 'junk', label: 'Büyük ölçüde işlenmiş / fast food gıda tüketiyorum' }
+    ]
+  },
+  // ── Erkeklere özel sağlık sorusu (PKOS yok) ──
+  {
+    id: 'medical',
+    category: 'Sağlık Geçmişi',
+    text: 'Aşağıdaki sağlık durumlarından herhangi biri var mı ya da var olduğu düşünülüyor mu?',
+    hint: 'Birden fazla seçebilirsiniz.',
+    type: 'multi',
+    showFor: 'male',
+    info: 'Bu bilgiler yalnızca olası nedenleri daraltmak için kullanılır. Tıbbi tanı yerine geçmez.',
+    options: [
+      { value: 'thyroid', label: 'Tiroid bozukluğu', sub: 'Hipotiroidizm / hipertiroidizm' },
+      { value: 'anemia', label: 'Anemi / demir eksikliği' },
+      { value: 'autoimmune', label: 'Otoimmün hastalık', sub: 'Lupus, romatoid artrit vb.' },
+      { value: 'diabetes', label: 'Diyabet' },
+      { value: 'scalp', label: 'Deri hastalığı', sub: 'Sedef, egzama, mantar enfeksiyonu' },
+      { value: 'none', label: 'Bilinen bir hastalığım yok' }
+    ]
+  },
+  // ── Kadın / Diğer sağlık sorusu (PKOS dahil) ──
+  {
+    id: 'medical',
+    category: 'Sağlık Geçmişi',
+    text: 'Aşağıdaki sağlık durumlarından herhangi biri var mı ya da var olduğu düşünülüyor mu?',
+    hint: 'Birden fazla seçebilirsiniz.',
+    type: 'multi',
+    showFor: 'female_other',
+    info: 'Bu bilgiler yalnızca olası nedenleri daraltmak için kullanılır. Tıbbi tanı yerine geçmez.',
+    options: [
+      { value: 'thyroid', label: 'Tiroid bozukluğu', sub: 'Hipotiroidizm / hipertiroidizm' },
+      { value: 'pcos', label: 'PKOS (Polikistik over sendromu)' },
+      { value: 'anemia', label: 'Anemi / demir eksikliği' },
+      { value: 'autoimmune', label: 'Otoimmün hastalık', sub: 'Lupus, romatoid artrit vb.' },
+      { value: 'diabetes', label: 'Diyabet' },
+      { value: 'scalp', label: 'Deri hastalığı', sub: 'Sedef, egzama, mantar enfeksiyonu' },
+      { value: 'none', label: 'Bilinen bir hastalığım yok' }
+    ]
+  },
+  // ── Erkeklere özel ilaç sorusu (doğum kontrolü yok) ──
+  {
+    id: 'medications',
+    category: 'Sağlık Geçmişi',
+    text: 'Düzenli olarak ilaç kullanıyor musunuz?',
+    type: 'multi',
+    showFor: 'male',
+    options: [
+      { value: 'antidep', label: 'Antidepresan / psikiyatrik ilaç' },
+      { value: 'bp', label: 'Tansiyon / kalp ilacı' },
+      { value: 'retinoid', label: 'Retinoid (izotretinoin, A vitamini)' },
+      { value: 'chemo', label: 'Kemoterapi ya da tamamladım' },
+      { value: 'other_meds', label: 'Başka ilaçlar kullanıyorum' },
+      { value: 'no_meds', label: 'Düzenli ilaç kullanmıyorum' }
+    ]
+  },
+  // ── Kadın / Diğer ilaç sorusu (doğum kontrolü dahil) ──
+  {
+    id: 'medications',
+    category: 'Sağlık Geçmişi',
+    text: 'Düzenli olarak ilaç kullanıyor musunuz?',
+    type: 'multi',
+    showFor: 'female_other',
+    options: [
+      { value: 'antidep', label: 'Antidepresan / psikiyatrik ilaç' },
+      { value: 'contraceptive', label: 'Doğum kontrol hapı / hormonal ilaç' },
+      { value: 'bp', label: 'Tansiyon / kalp ilacı' },
+      { value: 'retinoid', label: 'Retinoid (izotretinoin, A vitamini)' },
+      { value: 'chemo', label: 'Kemoterapi ya da tamamladım' },
+      { value: 'other_meds', label: 'Başka ilaçlar kullanıyorum' },
+      { value: 'no_meds', label: 'Düzenli ilaç kullanmıyorum' }
+    ]
+  },
+  // ── Erkeklere özel hormonal soru ──
+  {
+    id: 'hormones',
+    category: 'Hormonal Faktörler',
+    text: 'Son 12 ayda hormonal düzeyinizle ilgili bir değişim yaşadınız mı?',
+    type: 'multi',
+    showFor: 'male',
+    options: [
+      { value: 'testosterone_therapy', label: 'Testosteron / anabolik steroid kullandım' },
+      { value: 'thyroid_treatment', label: 'Tiroid tedavisi başladı ya da değişti' },
+      { value: 'none_horm', label: 'Bilinen bir hormonal değişim yaşamadım' }
+    ]
+  },
+  // ── Kadın / Diğer hormonal soru (doğum, menopoz, hamilelik, doğum kontrolü) ──
+  {
+    id: 'hormones',
+    category: 'Hormonal Faktörler',
+    text: 'Son 12 ayda hormonal bir değişim yaşadınız mı?',
+    type: 'multi',
+    showFor: 'female_other',
+    options: [
+      { value: 'postpartum', label: 'Doğum yaptım (son 12 ay)' },
+      { value: 'menopause', label: 'Menopoz dönemindeyim ya da yakınım' },
+      { value: 'pregnancy', label: 'Hamileyim' },
+      { value: 'bc_change', label: 'Doğum kontrol yöntemini değiştirdim / bıraktım' },
+      { value: 'none_horm', label: 'Bilinen bir hormonal değişim yaşamadım' }
+    ]
+  },
+  {
+    id: 'scalp',
+    category: 'Saçlı Deri Sağlığı',
+    text: 'Saçlı derinizde aşağıdakilerden herhangi birini fark ediyor musunuz?',
+    type: 'multi',
+    showFor: 'all',
+    options: [
+      { value: 'itching', label: 'Kaşıntı' },
+      { value: 'scaling', label: 'Kepek / pullanma' },
+      { value: 'redness', label: 'Kızarıklık / iltihap' },
+      { value: 'oily', label: 'Aşırı yağlanma' },
+      { value: 'dry', label: 'Aşırı kuruluk' },
+      { value: 'sores', label: 'Yara / kabuk oluşumu' },
+      { value: 'normal_scalp', label: 'Saçlı derim normal görünüyor' }
+    ]
+  },
+  {
+    id: 'hair_texture',
+    category: 'Saç Yapısı & Kalitesi',
+    text: 'Saçınızın dokusunda değişimler yaşıyor musunuz?',
+    type: 'multi',
+    showFor: 'all',
+    options: [
+      { value: 'thinner_shaft', label: 'Saç telleri inceldi / zayıfladı' },
+      { value: 'brittle', label: 'Kırılgan, kolayca kopuyor' },
+      { value: 'dull', label: 'Donuk, cansız görünüm' },
+      { value: 'slower_growth', label: 'Büyüme yavaşladı' },
+      { value: 'miniaturized', label: 'Çok ince, tüy gibi yeni saçlar çıkıyor' },
+      { value: 'no_texture_change', label: 'Belirgin bir değişim yok' }
+    ]
+  },
+  // ── Erkeklere özel stil sorusu ──
+  {
+    id: 'styling',
+    category: 'Bakım & Stil Alışkanlıkları',
+    text: 'Saçınıza sık uyguladığınız işlemler var mı?',
+    hint: 'Birden fazla seçebilirsiniz.',
+    type: 'multi',
+    showFor: 'male',
+    options: [
+      { value: 'color', label: 'Saç boyası / kimyasal işlem' },
+      { value: 'tight_styles', label: 'Sıkı topuz veya at kuyruğu' },
+      { value: 'gel_wax', label: 'Sık jöle / wax / saç spreyi kullanımı' },
+      { value: 'minimal_styling', label: 'Minimum stil işlemi uyguluyorum' }
+    ]
+  },
+  // ── Kadın / Diğer stil sorusu ──
+  {
+    id: 'styling',
+    category: 'Bakım & Stil Alışkanlıkları',
+    text: 'Saçınıza sık uyguladığınız işlemler var mı?',
+    hint: 'Birden fazla seçebilirsiniz.',
+    type: 'multi',
+    showFor: 'female_other',
+    options: [
+      { value: 'heat', label: 'Düzleştirici / fön makinesi (sık kullanım)' },
+      { value: 'color', label: 'Saç boyası / kimyasal işlem' },
+      { value: 'tight_styles', label: 'Sıkı örgü, topuz, saç uzantısı' },
+      { value: 'perms', label: 'Perma / kimyasal düzleştirme' },
+      { value: 'minimal_styling', label: 'Minimum stil işlemi uyguluyorum' }
+    ]
+  },
+  {
+    id: 'sleep',
+    category: 'Yaşam Tarzı & Tetikleyiciler',
+    text: 'Uyku düzeniniz nasıl?',
+    type: 'single',
+    showFor: 'all',
+    options: [
+      { value: 'good_sleep', label: '7–9 saat, düzenli uyuyorum' },
+      { value: 'some_issues', label: 'Bazen uyku sorunum oluyor (6–7 saat)' },
+      { value: 'poor_sleep', label: 'Kronik uyku sorunum var (< 6 saat ya da kesik uyku)' }
+    ]
+  },
+  {
+    id: 'nutrition_markers',
+    category: 'Sağlık Belirteçleri',
+    text: 'Son dönemde kan tahlili yaptırdıysanız, eksiklik tespit edilen bir değer var mıydı?',
+    type: 'multi',
+    showFor: 'all',
+    options: [
+      { value: 'ferritin', label: 'Demir / Ferritin eksikliği' },
+      { value: 'b12', label: 'B12 vitamini eksikliği' },
+      { value: 'vit_d', label: 'D vitamini eksikliği' },
+      { value: 'zinc', label: 'Çinko eksikliği' },
+      { value: 'thyroid_vals', label: 'TSH / T3 / T4 değerleri anormal' },
+      { value: 'no_tests', label: 'Son dönemde tahlil yaptırmadım' },
+      { value: 'all_normal', label: 'Tahlil yaptırdım, tümü normaldi' }
+    ]
+  },
+  {
+    id: 'severity',
+    category: 'Etki & Şiddet',
+    text: 'Saç dökülmesi günlük yaşamınızı ve özgüveninizi ne ölçüde etkiliyor?',
+    type: 'scale',
+    showFor: 'all',
+    min: 1, max: 10,
+    minLabel: 'Hiç etkilemiyor',
+    maxLabel: 'Çok fazla etkiliyor',
+    default: 5
+  },
+  {
+    id: 'tried_treatments',
+    category: 'Geçmiş Tedaviler',
+    text: 'Daha önce herhangi bir tedavi ya da ürün denediniz mi?',
+    type: 'multi',
+    showFor: 'all',
+    options: [
+      { value: 'minoxidil', label: 'Minoksidil (losyon / köpük)' },
+      { value: 'finasteride', label: 'Finasterid (ilaç)' },
+      { value: 'supplements', label: 'Vitamin / besin takviyesi' },
+      { value: 'shampoos', label: 'Dökülme karşıtı şampuan' },
+      { value: 'prp', label: 'PRP / mezoterapi' },
+      { value: 'natural', label: 'Doğal / bitkisel yöntemler' },
+      { value: 'nothing', label: 'Henüz bir şey denemedim' }
+    ]
+  }
+];
+
+// ══════════════════════════════════════════════════
+//  STATE
+// ══════════════════════════════════════════════════
+let currentQ = 0;
+let answers = {};
+let questions = []; // aktif sorular (cinsiyete göre filtrelenmiş)
+
+// Cinsiyete göre soruları filtrele
+function buildQuestionList() {
+  const gender = answers.gender; // undefined olabilir (henüz sorulmadı)
+  const isMale = gender === 'male';
+  const isFemaleOther = gender === 'female' || gender === 'other';
+  const genderKnown = !!gender;
+
+  const seen = new Set();
+  questions = allQuestions.filter(q => {
+    const sf = q.showFor;
+    let include = false;
+    if (sf === 'all') include = true;
+    else if (genderKnown && sf === 'male' && isMale) include = true;
+    else if (genderKnown && sf === 'female_other' && isFemaleOther) include = true;
+
+    if (!include) return false;
+    if (seen.has(q.id)) return false;
+    seen.add(q.id);
+    return true;
+  });
+}
+
+// ══════════════════════════════════════════════════
+//  NAVIGATION
+// ══════════════════════════════════════════════════
+function startTest() {
+  document.getElementById('landing').style.display = 'none';
+  const shell = document.getElementById('test-shell');
+  shell.style.display = 'flex';
+  currentQ = 0;
+  answers = {};
+  buildQuestionList(); // ilk yükleme: tüm 'all' soruları + henüz cinsiyet bilinmiyor
+  renderQuestion();
+}
+
+function exitTest() {
+  document.getElementById('test-shell').style.display = 'none';
+  document.getElementById('landing').style.display = 'flex';
+}
+
+function restartTest() {
+  document.getElementById('results-shell').style.display = 'none';
+  startTest();
+}
+
+// ══════════════════════════════════════════════════
+//  RENDER QUESTION
+// ══════════════════════════════════════════════════
+function renderQuestion(dir = 'forward') {
+  const q = questions[currentQ];
+  const total = questions.length;
+  const pct = ((currentQ) / total) * 100;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = (currentQ + 1) + ' / ' + total;
+
+  const card = document.getElementById('qCard');
+  card.classList.remove('fade-in');
+  void card.offsetWidth;
+  card.classList.add('fade-in');
+
+  let optionsHTML = '';
+
+  if (q.type === 'single' || q.type === 'multi') {
+    const cols = q.options.length <= 4 && !q.options.some(o => o.sub) ? 'cols-2' : '';
+    const checkStyle = q.type === 'multi' ? 'check-style' : '';
+    optionsHTML = `<div class="options-grid ${cols}">` +
+      q.options.map(o => `
+        <div class="opt ${checkStyle}" onclick="selectOption('${q.id}','${o.value}','${q.type}')">
+          <div class="opt-dot"></div>
+          <div>
+            <div class="opt-label">${o.label}</div>
+            ${o.sub ? `<div class="opt-sub">${o.sub}</div>` : ''}
+          </div>
+        </div>
+      `).join('') +
+    `</div>`;
+  } else if (q.type === 'pattern_map') {
+    optionsHTML = `
+      <div class="pattern-layout">
+        <div class="pattern-options">
+          ${q.options.map(o => `
+            <div class="opt check-style" id="popt-${o.value}" onclick="selectPatternOption('${o.value}')">
+              <div class="opt-dot"></div>
+              <div>
+                <div class="opt-label">${o.label}</div>
+                ${o.sub ? `<div class="opt-sub">${o.sub}</div>` : ''}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="pattern-diagram">
+          <div class="diagram-label">Bölge Haritası</div>
+          <svg id="headDiagram" viewBox="0 0 220 260" xmlns="http://www.w3.org/2000/svg">
+            <!-- Saç arka plan (tüm saç) -->
+            <ellipse cx="110" cy="95" rx="72" ry="78" fill="#C8D8C0" stroke="#8AAD7E" stroke-width="1.5" opacity="0.35" id="zone-diffuse-bg"/>
+            <!-- Kafa şekli -->
+            <ellipse cx="110" cy="108" rx="68" ry="75" fill="#F5F0E8" stroke="#C4B89A" stroke-width="1.5"/>
+            <!-- Boyun -->
+            <rect x="90" y="175" width="40" height="28" rx="6" fill="#EDE7D8" stroke="#C4B89A" stroke-width="1.2"/>
+            <!-- Kulaklar -->
+            <ellipse cx="43" cy="120" rx="9" ry="13" fill="#EDE7D8" stroke="#C4B89A" stroke-width="1.2"/>
+            <ellipse cx="177" cy="120" rx="9" ry="13" fill="#EDE7D8" stroke="#C4B89A" stroke-width="1.2"/>
+            <!-- Yüz detayları -->
+            <ellipse cx="90" cy="118" rx="7" ry="4" fill="#C4B89A" opacity="0.4"/>
+            <ellipse cx="130" cy="118" rx="7" ry="4" fill="#C4B89A" opacity="0.4"/>
+            <path d="M95 140 Q110 150 125 140" stroke="#C4B89A" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.5"/>
+
+            <!-- ZONE: Tepe / Crown -->
+            <ellipse id="zone-crown" cx="110" cy="72" rx="30" ry="26"
+              fill="transparent" stroke="transparent" stroke-width="2"
+              class="head-zone" data-zone="crown" style="cursor:pointer" onclick="selectPatternOption('crown')"/>
+
+            <!-- ZONE: Şakaklar / Temples -->
+            <path id="zone-temples"
+              d="M44 78 Q55 55 75 48 Q90 42 110 40 Q130 42 145 48 Q165 55 176 78
+                 L170 90 Q155 65 135 58 Q122 53 110 52 Q98 53 85 58 Q65 65 50 90 Z"
+              fill="transparent" stroke="transparent"
+              class="head-zone" data-zone="temples" style="cursor:pointer" onclick="selectPatternOption('temples')"/>
+
+            <!-- ZONE: Genel seyrelme (full overlay) -->
+            <ellipse id="zone-diffuse" cx="110" cy="88" rx="65" ry="72"
+              fill="transparent" stroke="transparent" stroke-width="2"
+              class="head-zone" data-zone="diffuse" style="cursor:pointer" onclick="selectPatternOption('diffuse')"/>
+
+            <!-- ZONE: Patches (yuvarlak leke — ornek olarak 2 alan) -->
+            <g id="zone-patches" class="head-zone" data-zone="patches" style="cursor:pointer" onclick="selectPatternOption('patches')">
+              <circle cx="85" cy="95" r="18" fill="transparent" stroke="transparent"/>
+              <circle cx="132" cy="82" r="14" fill="transparent" stroke="transparent"/>
+            </g>
+
+            <!-- ZONE: Parting (orta çizgi) -->
+            <rect id="zone-parting" x="103" y="40" width="14" height="80" rx="7"
+              fill="transparent" stroke="transparent"
+              class="head-zone" data-zone="parting" style="cursor:pointer" onclick="selectPatternOption('parting')"/>
+
+            <!-- ZONE: Edges / Kenarlar -->
+            <path id="zone-edges"
+              d="M44 78 Q43 108 50 138 Q60 162 76 172 L76 175
+                 Q60 165 50 142 Q40 115 41 85 Z
+                 M176 78 Q177 108 170 138 Q160 162 144 172 L144 175
+                 Q160 165 170 142 Q180 115 179 85 Z
+                 M76 172 Q90 180 110 182 Q130 180 144 172 L144 175
+                 Q130 183 110 185 Q90 183 76 175 Z"
+              fill="transparent" stroke="transparent"
+              class="head-zone" data-zone="edges" style="cursor:pointer" onclick="selectPatternOption('edges')"/>
+
+            <!-- Görünür saç çizgisi -->
+            <path d="M44 90 Q50 55 75 42 Q90 35 110 33 Q130 35 145 42 Q170 55 176 90"
+              stroke="#8E7A5C" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.6"/>
+
+            <!-- Zone label overlays (görsel) -->
+            <text x="110" y="76" text-anchor="middle" font-size="8" fill="#5C7A52" font-family="Inter,sans-serif" font-weight="600" id="lbl-crown" opacity="0" pointer-events="none">TEPE</text>
+            <text x="75" y="52" text-anchor="middle" font-size="7" fill="#5C7A52" font-family="Inter,sans-serif" font-weight="600" id="lbl-temples" opacity="0" pointer-events="none">ŞAKAK</text>
+            <text x="145" y="52" text-anchor="middle" font-size="7" fill="#5C7A52" font-family="Inter,sans-serif" font-weight="600" id="lbl-temples2" opacity="0" pointer-events="none">ŞAKAK</text>
+            <text x="110" y="108" text-anchor="middle" font-size="8" fill="#5C7A52" font-family="Inter,sans-serif" font-weight="600" id="lbl-diffuse" opacity="0" pointer-events="none">TÜM SAÇTA</text>
+            <text x="85" y="96" text-anchor="middle" font-size="7" fill="#5C7A52" font-family="Inter,sans-serif" font-weight="600" id="lbl-patches" opacity="0" pointer-events="none">YAMA</text>
+            <text x="110" y="72" text-anchor="middle" font-size="7" fill="#5C7A52" font-family="Inter,sans-serif" font-weight="600" id="lbl-parting" opacity="0" pointer-events="none">ORTA</text>
+            <text x="50" y="148" text-anchor="middle" font-size="7" fill="#5C7A52" font-family="Inter,sans-serif" font-weight="600" id="lbl-edges" opacity="0" pointer-events="none">KENAR</text>
+          </svg>
+          <div class="diagram-tip">Seçeneklere tıklayarak bölgeleri vurgulayabilirsiniz</div>
+        </div>
+      </div>
+    `;
+  } else if (q.type === 'scale') {
+    const cur = answers[q.id] !== undefined ? answers[q.id] : q.default;
+    const pctFill = ((cur - q.min) / (q.max - q.min)) * 100;
+    optionsHTML = `
+      <div class="scale-wrap">
+        <div class="scale-labels">
+          <span class="scale-label">${q.minLabel}</span>
+          <span class="scale-label">${q.maxLabel}</span>
+        </div>
+        <div class="scale-track">
+          <div class="scale-fill" id="scaleFill" style="width:${pctFill}%"></div>
+          <input type="range" min="${q.min}" max="${q.max}" value="${cur}" id="scaleInput"
+            oninput="updateScale('${q.id}', this.value)">
+        </div>
+        <div class="scale-value" id="scaleVal">${cur}</div>
+      </div>
+    `;
+    // pre-set answer for scale
+    if (answers[q.id] === undefined) answers[q.id] = q.default;
+  }
+
+  const savedSingle = answers[q.id];
+  const savedMulti = Array.isArray(answers[q.id]) ? answers[q.id] : [];
+
+  card.innerHTML = `
+    <div class="q-category">${q.category}</div>
+    <div class="q-number">${String(currentQ + 1).padStart(2,'0')}</div>
+    <div class="q-text">${q.text}</div>
+    ${q.hint ? `<div class="q-hint">${q.hint}</div>` : ''}
+    ${q.info ? `<div class="q-info"><span class="q-info-icon">ℹ️</span>${q.info}</div>` : ''}
+    ${optionsHTML}
+    <div class="q-actions">
+      <button class="btn-back" onclick="goBack()" ${currentQ === 0 ? 'disabled' : ''}>← Geri</button>
+      <button class="btn-next" id="btnNext" onclick="goNext()" ${hasAnswer(q) ? '' : 'disabled'}>
+        ${currentQ === total - 1 ? 'Sonuçları Gör →' : 'Devam →'}
+      </button>
+    </div>
+  `;
+
+  // Restore selections
+  if (q.type === 'single' && savedSingle) {
+    const opts = card.querySelectorAll('.opt');
+    opts.forEach(el => {
+      if (el.onclick.toString().includes(`'${savedSingle}'`)) el.classList.add('selected');
+    });
+  }
+  if (q.type === 'multi' && savedMulti.length) {
+    const opts = card.querySelectorAll('.opt');
+    opts.forEach(el => {
+      savedMulti.forEach(v => {
+        if (el.onclick.toString().includes(`'${v}'`)) el.classList.add('selected');
+      });
+    });
+  }
+  if (q.type === 'pattern_map' && savedMulti.length) {
+    savedMulti.forEach(v => {
+      const optEl = document.getElementById('popt-' + v);
+      if (optEl) optEl.classList.add('selected');
+      highlightZone(v, true);
+    });
+  }
+}
+
+function hasAnswer(q) {
+  if (q.type === 'scale') return true;
+  if (q.type === 'single') return !!answers[q.id];
+  if (q.type === 'multi' || q.type === 'pattern_map') return Array.isArray(answers[q.id]) && answers[q.id].length > 0;
+  return false;
+}
+
+function selectOption(qId, value, type) {
+  if (type === 'single') {
+    answers[qId] = value;
+    document.querySelectorAll('.opt').forEach(el => el.classList.remove('selected'));
+    event.currentTarget.classList.add('selected');
+    document.getElementById('btnNext').disabled = false;
+  } else {
+    if (!Array.isArray(answers[qId])) answers[qId] = [];
+    const idx = answers[qId].indexOf(value);
+    if (idx > -1) {
+      answers[qId].splice(idx, 1);
+      event.currentTarget.classList.remove('selected');
+    } else {
+      answers[qId].push(value);
+      event.currentTarget.classList.add('selected');
+    }
+    document.getElementById('btnNext').disabled = answers[qId].length === 0;
+  }
+}
+
+function selectPatternOption(value) {
+  if (!Array.isArray(answers['pattern'])) answers['pattern'] = [];
+  const idx = answers['pattern'].indexOf(value);
+  const optEl = document.getElementById('popt-' + value);
+
+  if (idx > -1) {
+    answers['pattern'].splice(idx, 1);
+    if (optEl) optEl.classList.remove('selected');
+    highlightZone(value, false);
+  } else {
+    answers['pattern'].push(value);
+    if (optEl) optEl.classList.add('selected');
+    highlightZone(value, true);
+  }
+  document.getElementById('btnNext').disabled = answers['pattern'].length === 0;
+}
+
+// Bölge renklendirme — her zone için fill ve label güncelle
+const zoneConfig = {
+  crown:   { fill: '#6BAD5B', stroke: '#4A8A3A', lblIds: ['lbl-crown'] },
+  temples: { fill: '#5B8FAD', stroke: '#3A6A8A', lblIds: ['lbl-temples','lbl-temples2'] },
+  diffuse: { fill: '#AD8B5B', stroke: '#8A6A3A', lblIds: ['lbl-diffuse'] },
+  patches: { fill: '#AD5B7A', stroke: '#8A3A58', lblIds: ['lbl-patches'] },
+  parting: { fill: '#7A5BAD', stroke: '#5A3A8A', lblIds: ['lbl-parting'] },
+  edges:   { fill: '#5BAD9A', stroke: '#3A8A7A', lblIds: ['lbl-edges'] }
+};
+
+function highlightZone(value, on) {
+  const cfg = zoneConfig[value];
+  if (!cfg) return;
+  const el = document.getElementById('zone-' + value);
+  if (el) {
+    if (on) {
+      el.setAttribute('fill', cfg.fill);
+      el.setAttribute('fill-opacity', '0.45');
+      el.setAttribute('stroke', cfg.stroke);
+      el.setAttribute('stroke-width', '2');
+    } else {
+      el.setAttribute('fill', 'transparent');
+      el.setAttribute('fill-opacity', '1');
+      el.setAttribute('stroke', 'transparent');
+    }
+  }
+  cfg.lblIds.forEach(id => {
+    const lbl = document.getElementById(id);
+    if (lbl) lbl.setAttribute('opacity', on ? '1' : '0');
+  });
+}
+
+function updateScale(qId, val) {
+  answers[qId] = parseInt(val);
+  document.getElementById('scaleVal').textContent = val;
+  const q = questions[currentQ];
+  const pct = ((val - q.min) / (q.max - q.min)) * 100;
+  document.getElementById('scaleFill').style.width = pct + '%';
+}
+
+function goBack() {
+  if (currentQ > 0) { currentQ--; renderQuestion('back'); }
+}
+
+function goNext() {
+  const q = questions[currentQ];
+  if (!hasAnswer(q)) return;
+
+  // Cinsiyet sorusundan sonra soru listesini yeniden oluştur
+  if (q.id === 'gender') {
+    buildQuestionList();
+    // currentQ hâlâ 0 (gender), bir ileri git
+    currentQ = 1;
+    renderQuestion('forward');
+    return;
+  }
+
+  if (currentQ < questions.length - 1) {
+    currentQ++;
+    renderQuestion('forward');
+  } else {
+    showResults();
+  }
+}
+
+// ══════════════════════════════════════════════════
+//  DIAGNOSIS ENGINE
+// ══════════════════════════════════════════════════
+function diagnose() {
+  const a = answers;
+  let scores = {
+    aga: 0,         // Androgenetik alopesi
+    te: 0,          // Telogen effluvium
+    aa: 0,          // Alopecia areata
+    nutritional: 0, // Beslenme eksikliği
+    traction: 0,    // Traksiyon alopesisi
+    scalp_condition: 0, // Deri hastalığı
+    hormonal: 0,    // Hormonal
+    drug_induced: 0 // İlaç kaynaklı
+  };
+
+  // Gender + age boosts
+  if (a.gender === 'male') { scores.aga += 20; }
+  if (a.gender === 'female') { scores.hormonal += 10; }
+  if (['36-45','46-55','55+'].includes(a.age)) scores.aga += 10;
+  if (['teen','18-25'].includes(a.age)) { scores.te += 5; scores.nutritional += 5; }
+
+  // Onset
+  if (a.onset === 'sudden_recent') { scores.te += 25; }
+  if (a.onset === 'gradual_years') { scores.aga += 20; }
+  if (a.onset === 'cyclical') { scores.aa += 15; scores.te += 10; }
+
+  // Pattern
+  const pat = a.pattern || [];
+  if (pat.includes('crown') || pat.includes('temples')) scores.aga += 25;
+  if (pat.includes('diffuse')) { scores.te += 20; scores.nutritional += 15; }
+  if (pat.includes('patches')) scores.aa += 35;
+  if (pat.includes('parting')) { scores.aga += 10; scores.hormonal += 10; }
+  if (pat.includes('edges')) scores.traction += 25;
+
+  // Daily loss
+  if (a.daily_loss === 'severe' || a.daily_loss === 'moderate') scores.te += 10;
+
+  // Family
+  if (a.family === 'both' || a.family === 'father') scores.aga += 20;
+  if (a.family === 'mother') { scores.aga += 10; scores.hormonal += 5; }
+
+  // Stress
+  if (a.stress === 'high' || a.stress === 'trauma') scores.te += 25;
+  if (a.stress === 'moderate') scores.te += 10;
+
+  // Diet
+  if (a.diet === 'restrictive') { scores.nutritional += 25; scores.te += 10; }
+  if (a.diet === 'vegan') scores.nutritional += 20;
+  if (a.diet === 'irregular') scores.nutritional += 15;
+
+  // Medical
+  const med = a.medical || [];
+  if (med.includes('thyroid')) { scores.hormonal += 25; scores.te += 10; }
+  if (med.includes('pcos')) { scores.hormonal += 25; scores.aga += 10; }
+  if (med.includes('anemia')) { scores.nutritional += 25; scores.te += 10; }
+  if (med.includes('autoimmune')) scores.aa += 20;
+  if (med.includes('scalp')) scores.scalp_condition += 30;
+
+  // Medications
+  const meds = a.medications || [];
+  if (meds.includes('chemo')) scores.drug_induced += 40;
+  if (meds.includes('antidep') || meds.includes('bp') || meds.includes('retinoid')) scores.drug_induced += 20;
+  if (meds.includes('contraceptive')) scores.hormonal += 15;
+
+  // Hormonal events
+  const horm = a.hormones || [];
+  if (horm.includes('postpartum')) { scores.te += 30; scores.hormonal += 15; }
+  if (horm.includes('menopause')) { scores.hormonal += 25; scores.aga += 10; }
+  if (horm.includes('bc_change')) { scores.hormonal += 15; scores.te += 10; }
+
+  // Scalp
+  const scalp = a.scalp || [];
+  if (scalp.includes('patches') || scalp.includes('sores')) scores.scalp_condition += 15;
+  if (scalp.includes('scaling') || scalp.includes('redness')) scores.scalp_condition += 20;
+
+  // Hair texture
+  const tex = a.hair_texture || [];
+  if (tex.includes('miniaturized')) scores.aga += 20;
+  if (tex.includes('thinner_shaft')) { scores.aga += 10; scores.hormonal += 5; }
+  if (tex.includes('brittle')) scores.nutritional += 10;
+
+  // Styling
+  const sty = a.styling || [];
+  if (sty.includes('tight_styles')) scores.traction += 25;
+
+  // Nutrition markers
+  const nut = a.nutrition_markers || [];
+  if (nut.includes('ferritin') || nut.includes('b12') || nut.includes('zinc') || nut.includes('vit_d'))
+    scores.nutritional += 25;
+  if (nut.includes('thyroid_vals')) { scores.hormonal += 20; scores.te += 10; }
+
+  // Sort
+  const sorted = Object.entries(scores).sort((a,b) => b[1]-a[1]);
+  return sorted;
+}
+
+// ══════════════════════════════════════════════════
+//  DIAGNOSIS META
+// ══════════════════════════════════════════════════
+const diagMeta = {
+  aga: {
+    name: 'Androgenetik Alopesi',
+    nameEn: 'Androgenetic Alopecia',
+    desc: 'Genetik yatkınlık ve DHT hormonunun etkisiyle saç foliküllerinin küçülmesi sonucu oluşan, en yaygın saç dökülmesi tipidir. Erkeklerde alın çizgisinin geri çekilmesi ve tepe açılması, kadınlarda ise ortadan yaygın seyrelme şeklinde görülür.',
+    recs: [
+      { icon: '💊', cls: 'navy', title: 'Minoksidil', body: 'FDA onaylı, topikal uygulamalı (erkek: %5, kadın: %2–5). Erken başlandığında etkisi belirgin şekilde artar.' },
+      { icon: '🧬', cls: 'gold', title: 'Finasterid (erkekler için)', body: 'DHT\'yi baskılayan oral ilaç. Dermatoloji uzmanı gözetiminde kullanılmalıdır. Kadınlar için alternatif seçenekler mevcut (spironolakton vb.).' },
+      { icon: '🩺', cls: 'teal', title: 'Dermatoloji Konsültasyonu', body: 'Dermatoskopi ile folikül küçülme derecesi değerlendirilebilir. Saç ekimi düşünülüyorsa erken dönem değerlendirmesi önerilir.' },
+      { icon: '🧴', cls: 'rose', title: 'DHT Engelleyici Ürünler', body: 'Ketokonazol şampuanı, kafein içerikli tonikler destekleyici olarak kullanılabilir; ancak tek başına yeterli değildir.' }
+    ],
+    urgent: false,
+    specialist: 'Dermatoloji uzmanı veya trikolog'
+  },
+  te: {
+    name: 'Telogen Effluvium',
+    nameEn: 'Telogen Effluvium',
+    desc: 'Vücudun stres, hastalık, cerrahi, doğum ya da beslenme yetersizliği gibi bir tetikleyiciye verdiği geçici tepki olarak saç foliküllerinin "dinlenme" fazına erken geçmesiyle oluşur. Saçlar tüm alanda ince, diffüz bir döküntü şeklinde gider; kaynaklandığı olay atlatıldığında büyük çoğunlukla kendiliğinden düzelir.',
+    recs: [
+      { icon: '🔎', cls: 'navy', title: 'Tetikleyiciyi Belirleyin', body: 'Dökülme genellikle 2–3 ay gecikmeli başlar. Geçmiş 6 aya ait stresörler, diyetler, hastalıklar veya ilaç değişiklikleri incelenmeli.' },
+      { icon: '🥗', cls: 'gold', title: 'Eksiklikleri Tamamlayın', body: 'Demir (ferritin >70 ng/mL hedeflenir), B12, D vitamini ve çinko düzeylerini kan tahliliyle kontrol edin. Eksikler giderildiğinde dökülme 3–6 ayda yavaşlar.' },
+      { icon: '😴', cls: 'teal', title: 'Toparlanma Ortamı Yaratın', body: 'Yeterli uyku, stres yönetimi teknikleri (meditasyon, nefes egzersizleri) ve kaliteli protein alımı iyileşmeyi hızlandırır.' },
+      { icon: '⏱️', cls: 'rose', title: 'Sabır ve Takip', body: 'Telogen effluviumda saçlar 6–12 ay içinde yeniden çıkar. Aylık fotoğraf çekerek ilerlemeyi izleyin.' }
+    ],
+    urgent: false,
+    specialist: 'Aile hekimi veya dermatoloji uzmanı'
+  },
+  aa: {
+    name: 'Alopecia Areata',
+    nameEn: 'Alopecia Areata',
+    desc: 'Bağışıklık sisteminin saç foliküllerine yanlışlıkla saldırması sonucu oluşan, genellikle yuvarlak, düzgün kenarlı kellik odaklarıyla kendini gösteren otoimmün bir hastalıktır. Foliküller zarar görmediğinden tedavi ile tam iyileşme mümkündür.',
+    recs: [
+      { icon: '🏥', cls: 'navy', title: 'Dermatoloji Muayenesi Acil Önerilir', body: 'Tanıyı kesinleştirmek için dermatoskopi şarttır. Kortikosteroid enjeksiyonu, topikal immünoterapi ve yeni nesil JAK inhibitörleri mevcut.' },
+      { icon: '🧘', cls: 'gold', title: 'Stres Yönetimi', body: 'Alopecia areata sıklıkla stres dönemlerinde aktive olur ya da kötüleşir. Düzenli rahatlama teknikleri hastalık seyrini olumlu etkileyebilir.' },
+      { icon: '💡', cls: 'teal', title: 'Destek Kaynakları', body: 'Alopecia Türkiye gibi hasta destek toplulukları, psikolojik iyilik hali için değerli kaynaklar sunar.' },
+      { icon: '⚠️', cls: 'rose', title: 'Takip Muayeneleri', body: 'Hastalık ilerleyerek tüm saça (alopecia totalis) veya vücut kıllarına (alopecia universalis) yayılabilir; düzenli kontrollerle izlenmelidir.' }
+    ],
+    urgent: true,
+    specialist: 'Dermatoloji uzmanı (trikolog)'
+  },
+  nutritional: {
+    name: 'Besin Eksikliğine Bağlı Dökülme',
+    nameEn: 'Nutritional Deficiency Alopecia',
+    desc: 'Demir (ferritin), B12, D vitamini, çinko veya yeterli protein alınmaması saç foliküllerinin büyüme döngüsünü bozar. Kısıtlayıcı diyetler, vegan/vejetaryen beslenme ve malabsorbsiyon durumları başlıca risk faktörleridir.',
+    recs: [
+      { icon: '🧪', cls: 'navy', title: 'Tam Kan Paneli', body: 'Ferritin, demir, B12, D vitamini, çinko, tam kan sayımı ve tiroid tahlili yaptırın. Düzeltilmesi gereken bir eksiklik var mı öğrenin.' },
+      { icon: '🥩', cls: 'gold', title: 'Proteini Artırın', body: 'Günlük 0,8–1,2 g/kg protein hedefleyin. Yumurta, baklagiller, balık, yoğurt gibi tam protein kaynakları saç büyümesini destekler.' },
+      { icon: '💊', cls: 'teal', title: 'Hedefli Takviye', body: 'Tahmin etmek yerine tahlil sonuçlarına göre takviye alın. Gereksiz yüksek doz vitamin alımı bazı durumlarda dökülmeyi artırabilir.' },
+      { icon: '🌿', cls: 'rose', title: 'Bütünleşik Beslenme', body: 'C vitamini (demir emilimini artırır), omega-3 (saçlı deriyi besler) ve biyotin içeren besinlere öncelik verin.' }
+    ],
+    urgent: false,
+    specialist: 'Dahiliye veya diyetisyen + dermatoloji'
+  },
+  hormonal: {
+    name: 'Hormonal Kökenli Saç Dökülmesi',
+    nameEn: 'Hormonal Alopecia',
+    desc: 'Tiroid disfonksiyonu, PKOS, doğum sonrası hormonal düşüş, menopoz ya da androjen fazlalığı saç döngüsünü doğrudan etkiler. Altta yatan hormonal sorun çözüldüğünde saç durumu büyük ölçüde düzelir.',
+    recs: [
+      { icon: '🏥', cls: 'navy', title: 'Hormonal Panel Kan Testi', body: 'TSH, serbest T3/T4, FSH, LH, DHEA-S, toplam/serbest testosteron ve SHBG ölçümü yapılmalı. Jinekolog veya endokrinolog yönlendirmesi önerilir.' },
+      { icon: '💊', cls: 'gold', title: 'Altta Yatan Tedavi', body: 'Tiroid sorununda hormonal replasman, PKOS\'ta metformin veya antiandrojen tedavi, menopozda hormon replasman terapisi değerlendirilebilir.' },
+      { icon: '🧴', cls: 'teal', title: 'Topikal Destek', body: 'Hormonal tedaviyle eş zamanlı minoksidil kullanımı saç büyümesini hızlandırabilir.' },
+      { icon: '🥗', cls: 'rose', title: 'Hormonal Dengeyi Destekle', body: 'Düşük glisemik indeksli beslenme, düzenli egzersiz ve uyku kalitesi östrojen/androjen dengesini destekler.' }
+    ],
+    urgent: true,
+    specialist: 'Endokrinolog veya jinekolog + dermatolog'
+  },
+  traction: {
+    name: 'Traksiyon Alopesisi',
+    nameEn: 'Traction Alopecia',
+    desc: 'Saçların uzun süre gergin tutulduğu toplama, örgü, uzantı ve at kuyruğu gibi saç stilleri nedeniyle saç kenarlarında foliküllere mekanik hasar oluşur. Erken müdahalede tamamen geri dönüşlüdür; geç evrede kalıcı hasar bırakabilir.',
+    recs: [
+      { icon: '✂️', cls: 'navy', title: 'Gergin Stilleri Bırakın', body: 'Saçlara 3–6 ay boyunca kıs kıs dokunun. Gevşek saç stillerine, düşük tokalar ve scrunchie\'lere geçin.' },
+      { icon: '💆', cls: 'gold', title: 'Saçlı Deri Masajı', body: 'Günde 4–5 dakika parmak ucuyla yapılan dairesel masaj kan dolaşımını artırır, folikül iyileşmesini destekler.' },
+      { icon: '🧴', cls: 'teal', title: 'Besleyici Saç Bakımı', body: 'Keratin, argan yağı veya biotin içerikli serumlar zayıf telleri güçlendirir. Isı işlemlerini minimize edin.' },
+      { icon: '🏥', cls: 'rose', title: 'Dermatoloji Kontrolü', body: 'Hasar uzun süredir devam ediyorsa foliküllerin skarlaşıp skarlaşmadığı dermatoskopik olarak değerlendirilmelidir.' }
+    ],
+    urgent: false,
+    specialist: 'Dermatoloji uzmanı (gerekirse)'
+  },
+  scalp_condition: {
+    name: 'Saçlı Deri Hastalığına Bağlı Dökülme',
+    nameEn: 'Scalp Condition Related Loss',
+    desc: 'Seboreik dermatit, tinea kapitis (mantar), psoriasis veya frontal fibrozan alopesi gibi saçlı deri durumları foliküllere kronik hasar vererek dökülmeye yol açar. Altta yatan deri sorununu tedavi etmek birincil adımdır.',
+    recs: [
+      { icon: '🏥', cls: 'navy', title: 'Dermatologla Muayene Şart', body: 'Kaşıntı, kepek, kızarıklık veya pullanma eşlik ediyorsa tanı için mutlaka dermatoloğa başvurun. Bazı durumlar biyopsi gerektirir.' },
+      { icon: '🧴', cls: 'gold', title: 'Uygun Şampuan Kullanımı', body: 'Ketokonazol veya selenyum sülfür içerikli şampuanlar mantar kaynaklı durumlarda, kortikosteroid şampuanlar ise inflamatuar durumlarda etkilidir.' },
+      { icon: '💧', cls: 'teal', title: 'Saçlı Deri Bariyerini Koruyun', body: 'Aşırı sıcak su, agresif şampuanlar ve mekanik ovma saçlı deriyi tahriş eder. Nazik, pH dengeli ürünlere geçin.' },
+      { icon: '🌿', cls: 'rose', title: 'Anti-inflamatuar Beslenme', body: 'Omega-3 içerikli gıdalar, probiyotikler ve antioksidanlar saçlı deri iltihabını azaltmada destekleyici rol oynar.' }
+    ],
+    urgent: true,
+    specialist: 'Dermatoloji uzmanı'
+  },
+  drug_induced: {
+    name: 'İlaç / Tedavi Kaynaklı Saç Dökülmesi',
+    nameEn: 'Drug-Induced Alopecia',
+    desc: 'Kemoterapötikler, bazı antidepresanlar, retinoidler, beta blokerler ve antikoagülanlar gibi ilaçlar saç döngüsünü doğrudan etkileyebilir. Tedavi sonrası ya da ilaç değişikliğiyle çoğunlukla geri dönüşümlüdür.',
+    recs: [
+      { icon: '💬', cls: 'navy', title: 'Doktorunuzla Konuşun', body: 'Kullandığınız ilaçların saç dökülmesi yan etkisi bulunup bulunmadığını hekiminize sorun. Kesinlikle kendiniz kesmeyin.' },
+      { icon: '🔄', cls: 'gold', title: 'Alternatif İlaç Değerlendirmesi', body: 'Bazı durumlarda daha az saç dökülmesine yol açan alternatif formülasyonlar mevcuttur; hekiminiz bu konuda rehberlik edebilir.' },
+      { icon: '⏱️', cls: 'teal', title: 'İlaç Kesilmesi Sonrasında', body: 'Tedavi sona erdikten 3–6 ay sonra saçlar büyük ölçüde toparlanabilir; kemoterapi sonrasında bu süre daha uzun olabilir.' },
+      { icon: '🧴', cls: 'rose', title: 'Destekleyici Bakım', body: 'Minoksidil, kemoterapi dışı ilaç kaynaklı dökülmelerde toparlanmayı hızlandırabilir; ancak kullanım öncesi hekim onayı alın.' }
+    ],
+    urgent: true,
+    specialist: 'İlgili uzman hekim + dermatoloji'
+  }
+};
+
+// ══════════════════════════════════════════════════
+//  SHOW RESULTS
+// ══════════════════════════════════════════════════
+function showResults() {
+  document.getElementById('test-shell').style.display = 'none';
+  const shell = document.getElementById('results-shell');
+  shell.style.display = 'block';
+
+  const sorted = diagnose();
+  const top = sorted[0];
+  const second = sorted[1];
+  const third = sorted[2];
+
+  const maxScore = top[1] || 1;
+  const topPct = Math.min(Math.round((top[1] / (maxScore + 40)) * 100 + 55), 92);
+
+  const topMeta = diagMeta[top[0]];
+  const secMeta = diagMeta[second[0]];
+  const thiMeta = diagMeta[third[0]];
+
+  const secPct = Math.min(Math.round((second[1] / (maxScore + 40)) * 100 + 30), 55);
+  const thiPct = Math.min(Math.round((third[1] / (maxScore + 40)) * 100 + 15), 35);
+
+  const colorCls = ['amber','rose','teal'];
+
+  const urgentBox = topMeta.urgent ? `
+    <div class="warning-box">
+      <div class="warning-icon">⚠️</div>
+      <div class="warning-text">
+        <strong>Uzman muayenesi önerilir.</strong> Bu sonuç, tıbbi değerlendirme gerektiren bir durum olduğuna işaret ediyor. Lütfen bir dermatoloji uzmanı veya ilgili uzmanla mümkün olan en kısa sürede görüşün.
+      </div>
+    </div>
+  ` : '';
+
+  const recsHTML = topMeta.recs.map(r => `
+    <div class="rec-card">
+      <div class="rec-icon ${r.cls}">${r.icon}</div>
+      <div class="rec-title">${r.title}</div>
+      <div class="rec-body">${r.body}</div>
+    </div>
+  `).join('');
+
+  const nameDisplay = answers.gender === 'male' ? 'Bay' : answers.gender === 'female' ? 'Bayan' : '';
+
+  document.getElementById('resultsBody').innerHTML = `
+    <div class="results-eyebrow">Analiz Tamamlandı</div>
+    <div class="results-title">Kişiselleştirilmiş Saç Analizi Sonuçlarınız</div>
+    <p class="results-subtitle">
+      Yanıtlarınız değerlendirilerek en olası saç dökülmesi tipi ve ikincil ihtimaller belirlendi.
+      Bu sonuç tıbbi tanı yerine geçmez; bir uzmana başvurmanızda yol gösterici olması için hazırlanmıştır.
+    </p>
+
+    <!-- Doktor uyarısı — üstte -->
+    <div class="top-doctor-notice">
+      <span class="top-doctor-icon">⚕️</span>
+      <span>Bu test bir tanı aracı değildir. Sonuçları mutlaka bir <strong>dermatoloji uzmanı</strong> veya ilgili hekimle değerlendirin.</span>
+    </div>
+
+    <!-- Primary -->
+    <div class="diagnosis-primary">
+      <div class="diag-badge">Birincil İhtimal</div>
+      <div class="diag-name">${topMeta.name}</div>
+      <div style="font-size:.72rem;letter-spacing:.1em;color:rgba(245,242,238,0.35);margin-bottom:12px;">${topMeta.nameEn}</div>
+      <div class="diag-desc">${topMeta.desc}</div>
+      <div class="confidence-row">
+        <div class="confidence-label">Uyum Skoru</div>
+        <div class="confidence-bar">
+          <div class="confidence-fill" id="confFill" style="width:0%"></div>
+        </div>
+        <div class="confidence-pct">${topPct}%</div>
+      </div>
+      <div class="diag-bg-num">${String(topPct).charAt(0)}${String(topPct).charAt(1)}</div>
+    </div>
+
+    <!-- Secondary -->
+    <div class="secondary-grid">
+      <div class="diagnosis-secondary ${colorCls[0]}">
+        <div class="sec-name">${secMeta.name}</div>
+        <div class="sec-desc">İkincil ihtimal olarak değerlendirildi. ${secMeta.nameEn}.</div>
+        <div class="sec-pct"><span style="width:${secPct}px;background:var(--amber);"></span> %${secPct} uyum</div>
+      </div>
+      <div class="diagnosis-secondary ${colorCls[1]}">
+        <div class="sec-name">${thiMeta.name}</div>
+        <div class="sec-desc">Üçüncül ihtimal olarak belirlendi. ${thiMeta.nameEn}.</div>
+        <div class="sec-pct"><span style="width:${thiPct}px;background:#C06B6B;"></span> %${thiPct} uyum</div>
+      </div>
+    </div>
+
+    ${urgentBox}
+
+    <!-- Recs -->
+    <div class="section-title" style="margin-bottom:6px;">Önerilen Adımlar</div>
+    <div class="section-divider"></div>
+    <div class="rec-grid">${recsHTML}</div>
+
+    <!-- Specialist -->
+    <div class="specialist-row">
+      <div class="specialist-text">
+        <h3>Bir uzmana danışmanızı öneririz</h3>
+        <p>Bu analiz yalnızca yönlendiricidir. Kesin tanı ve tedavi için:<br><strong style="color:var(--gold-light);">${topMeta.specialist}</strong> randevusu alın.</p>
+      </div>
+      <button class="btn-restart" onclick="restartTest()">Testi Tekrar Al</button>
+    </div>
+
+    <div class="disclaimer">
+      <strong>Önemli Not:</strong> Pelarine Lab Saç Analiz Testi, bilimsel literatüre dayalı bir öz-değerlendirme aracıdır.
+      Tıbbi tanı, tedavi veya reçete yazma niteliği taşımaz. Sonuçlar yalnızca bir dermatoloji uzmanı ya da
+      ilgili hekim görüşmesine hazırlanmanıza yardımcı olmak amacıyla sunulmuştur.
+      Acil sağlık durumlarında derhal hekime başvurunuz.
+    </div>
+
+    <div class="top-doctor-notice" style="margin-top:16px;margin-bottom:0;">
+      <span class="top-doctor-icon">⚕️</span>
+      <span>Bu test bir tanı aracı değildir. Sonuçları mutlaka bir <strong>dermatoloji uzmanı</strong> veya ilgili hekimle değerlendirin.</span>
+    </div>
+  `;
+
+  setTimeout(() => {
+    const fill = document.getElementById('confFill');
+    if (fill) fill.style.width = topPct + '%';
+  }, 300);
+
+  shell.scrollTo(0, 0);
+}
+
+// ══════════════════════════════════════════════════
+</script>
+</body>
+</html>
